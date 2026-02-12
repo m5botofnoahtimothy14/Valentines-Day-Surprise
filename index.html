@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cosmic Valentine ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-color: #02020a; --accent-pink: #ff85a2; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: var(--bg-color); font-family: 'Montserrat', sans-serif; color: #fff; touch-action: none; }
+        
+        #signature { position: absolute; top: 20px; right: 20px; font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: rgba(255, 255, 255, 0.4); z-index: 100; transition: opacity 2s ease; }
+        #cosmos { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+        #ui-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        
+        #prompt-container { pointer-events: auto; background: rgba(10, 10, 30, 0.85); backdrop-filter: blur(20px); padding: 45px; border-radius: 35px; border: 1px solid rgba(255,255,255,0.1); transition: opacity 1s ease; width: 340px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        h1, .big-text { font-family: 'Dancing Script', cursive; font-size: 3rem; text-shadow: 0 0 15px var(--accent-pink); margin: 0; }
+        
+        .btn-wrap { display: flex; gap: 40px; justify-content: center; align-items: center; margin-top: 35px; position: relative; min-height: 80px; }
+        button { padding: 15px 35px; cursor: pointer; border-radius: 50px; font-weight: 800; border: none; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); font-size: 1rem; }
+        #btn-yes { background: var(--accent-pink); color: #fff; box-shadow: 0 0 25px var(--accent-pink); z-index: 110; position: relative; }
+        #btn-no { background: #222; color: #777; position: relative; z-index: 100; white-space: nowrap; }
+        
+        .gif-container { height: 260px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; width: 100%; }
+        img.funny-gif { max-height: 100%; border-radius: 20px; opacity: 0; display: none; transition: opacity 1.5s ease; border: 3px solid var(--accent-pink); box-shadow: 0 0 50px rgba(255, 133, 162, 0.4); }
+        
+        .message-box { opacity: 0; display: none; transition: opacity 1.5s ease; width: 90%; }
+        #bottom-tag { position: absolute; bottom: 30px; opacity: 0; transition: opacity 2s ease; font-size: 1rem; color: var(--accent-pink); font-style: italic; }
+        #collision-text { font-family: 'Dancing Script', cursive; font-size: 2.8rem; opacity: 0; display: none; transition: opacity 2.5s ease; }
+        
+        #final-blessing { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 1.1rem; line-height: 1.6; color: #fff; opacity: 0; display: none; transition: opacity 4s ease; max-width: 85%; }
+        #final-blessing b { display: block; font-family: 'Dancing Script', cursive; font-size: 3.2rem; color: var(--accent-pink); margin-bottom: 15px; text-shadow: 0 0 20px var(--accent-pink); }
+        .bible-verse { display: block; margin-top: 25px; font-style: italic; color: #ffd700; font-size: 0.9rem; opacity: 0.8; letter-spacing: 1px; }
+    </style>
+</head>
+<body onclick="handleGlobalClick()" ontouchstart="handleGlobalClick()">
+
+    <audio id="audio-blessing" loop src="blessing.mp3"></audio>
+    <audio id="audio-goodness" src="goodness.mp3"></audio>
+    <audio id="audio-canon" src="canon.mp3"></audio>
+
+    <div id="signature">made with Noah's Love</div>
+    <canvas id="cosmos"></canvas>
+
+    <div id="ui-layer">
+        <div id="prompt-container" style="opacity: 0;">
+            <h1>Will u be my valentine ho?</h1>
+            <div class="btn-wrap">
+                <button id="btn-yes">YES! ❤️</button>
+                <button id="btn-no">NO</button>
+            </div>
+        </div>
+
+        <div class="gif-container">
+            <img id="gif-1" class="funny-gif" src="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U1NjkzYzM2OTI4ZTM5Yjg5YTM5YmQ4ZTM5Yjg5YTM5YmQ4ZTM5YyZlcD12MV9pbnRlcm5hbF9naWZfcmVkaXJlY3QmY3Q9Zw/26ufdipQqU2lhNA4g/giphy.gif">
+            <img id="gif-2" class="funny-gif" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzBnZThkMmlleHd1cGc2OXJ3cGtubHg2dnl1Z2wzdnE0OGtqMGFieSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1JmGiBtqTuehfYxuy9/giphy.gif">
+            <img id="gif-hug" class="funny-gif" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHh2eGpiYm5icHd6bW5sMHM1dW0yZnR6cnh3aG15eGx5a3Z1dDkwZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/QHSV5Rv8SEa1W/giphy.gif">
+        </div>
+
+        <div id="msg-1" class="message-box"><h2 class="big-text">happy valentines day cutieeepieeeeee <br> my pretty ho! lol hehehe</h2></div>
+        <div id="msg-2" class="message-box"><h2 class="big-text">wha? why u waiting?? <br> tch try giving him a hug !!</h2></div>
+        
+        <div id="collision-text">let ur universes collide</div>
+        
+        <div id="final-blessing">
+            <b>I LOVE U EVEEE !!! FOREVER!!</b>
+            UNTIL MY LUNGS GIVE OUT!! <br><br>
+            May His favour be upon u, guide and be with u! <br>
+            Over ur family and generations—may the love of God <br>
+            and His angels keep our bond united!
+            <span class="bible-verse">"And now these three remain: faith, hope and love. <br> But the greatest of these is love." — 1 Corinthians 13:13</span>
+        </div>
+        <div id="bottom-tag">i love u eveeee my snugglebug !</div>
+    </div>
+
+<script>
+const canvas = document.getElementById('cosmos');
+const ctx = canvas.getContext('2d');
+let width, height, stars = [], heartRain = [], trail = [], state = 'IDLE', musicStarted = false;
+const noPhrases = ["NO", "haha", "really?", "bruh", "why not", "u ho", "click yes", "ily", "u da best", "click tht YES"];
+let noCount = 0;
+
+function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+window.addEventListener('resize', resize); resize();
+
+class Star {
+    constructor() { 
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.size = Math.random() * 1.8;
+        this.brightness = Math.random();
+        this.twinkleSpeed = 0.005 + Math.random() * 0.015;
+    }
+    update() {
+        this.brightness += this.twinkleSpeed;
+        if (this.brightness > 1 || this.brightness < 0.2) this.twinkleSpeed *= -1;
+    }
+    draw() {
+        ctx.globalAlpha = Math.abs(this.brightness);
+        ctx.fillStyle = (state === 'IDLE') ? "#fff" : "#ff85a2";
+        ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+    }
+}
+
+class Heart {
+    constructor(bx, by, isSupernova = false) {
+        this.x = bx; this.y = by;
+        this.size = isSupernova ? Math.random()*2 + 1 : Math.random()*5 + 2;
+        this.speed = isSupernova ? (Math.random()*12 + 4) : (Math.random()*3 + 1.5);
+        this.vx = isSupernova ? (Math.random()-0.5)*25 : (Math.random()-0.5)*6;
+        this.opacity = 1; this.isSupernova = isSupernova;
+    }
+    update() { 
+        this.y += this.speed; this.x += this.vx;
+        if (this.isSupernova) this.opacity -= 0.012;
+        if (this.y > height && state === 'FORMING' && !this.isSupernova) { this.y = -20; this.x = Math.random()*width; }
+    }
+    draw() { 
+        if (this.opacity <= 0) return;
+        ctx.globalAlpha = Math.max(0, this.opacity); ctx.save(); ctx.translate(this.x, this.y);
+        ctx.beginPath(); let s = this.size;
+        ctx.moveTo(0,0); ctx.bezierCurveTo(-s,-s,-s*2,s,0,s*2); ctx.bezierCurveTo(s*2,s,s,-s,0,0);
+        ctx.fillStyle = "#ff85a2"; ctx.fill(); ctx.restore();
+    }
+}
+
+for (let i = 0; i < 700; i++) stars.push(new Star());
+
+function animate() {
+    ctx.fillStyle = "#02020a"; ctx.fillRect(0, 0, width, height);
+    stars.forEach(s => { s.update(); s.draw(); });
+    heartRain.forEach((h, i) => { h.update(); h.draw(); if(h.opacity <= 0) heartRain.splice(i, 1); });
+    trail.forEach((t, i) => {
+        t.life -= 0.02; if (t.life <= 0) trail.splice(i, 1);
+        ctx.globalAlpha = t.life; ctx.beginPath(); ctx.arc(t.x, t.y, t.life*6, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffd700"; ctx.fill();
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+
+function crossfade(oldId, newId, startTime, delay = 0) {
+    const oldTrack = document.getElementById(oldId);
+    const newTrack = document.getElementById(newId);
+    let fadeOut = setInterval(() => {
+        if (oldTrack && oldTrack.volume > 0.05) { oldTrack.volume -= 0.05; } 
+        else { 
+            clearInterval(fadeOut); if(oldTrack) oldTrack.pause();
+            setTimeout(() => {
+                newTrack.currentTime = startTime; newTrack.volume = 0; newTrack.play();
+                let fadeIn = setInterval(() => { if (newTrack.volume < 0.6) newTrack.volume += 0.05; else clearInterval(fadeIn); }, 100);
+            }, delay);
+        }
+    }, 100);
+}
+
+function handleGlobalClick() {
+    if (!musicStarted) {
+        const b = document.getElementById('audio-blessing');
+        b.currentTime = 23; b.volume = 0.6; b.play().catch(()=>{});
+        musicStarted = true;
+    }
+}
+
+setTimeout(() => { document.getElementById('prompt-container').style.opacity = '1'; }, 1000);
+
+const noBtn = document.getElementById('btn-no');
+noBtn.onmouseover = noBtn.ontouchstart = function(e) {
+    e.stopPropagation(); this.style.position = "absolute";
+    if (noCount < noPhrases.length - 1) {
+        let x = (Math.random() - 0.5) * (width * 0.6); 
+        let y = (Math.random() - 0.5) * (height * 0.6);
+        this.style.transform = `translate(${x}px, ${y}px)`;
+        noCount++; this.innerText = noPhrases[noCount];
+        if(noCount === noPhrases.length - 1) { 
+            this.style.transform = `translate(0px, 120px)`; 
+            this.style.background = "#ff85a2"; this.style.color = "#fff"; 
+        }
+    } else {
+        let rect = this.getBoundingClientRect();
+        for (let i = 0; i < 150; i++) heartRain.push(new Heart(rect.left + rect.width/2, rect.top, true));
+        this.style.display = 'none';
+    }
+};
+
+document.getElementById('btn-yes').onclick = function(e) {
+    e.stopPropagation();
+    if(state !== 'IDLE') return;
+    state = 'FORMING';
+    for (let i = 0; i < 500; i++) heartRain.push(new Heart(width/2, height/2, true));
+    
+    // Smooth fade out of prompt
+    document.getElementById('prompt-container').style.opacity = '0';
+    setTimeout(() => { document.getElementById('prompt-container').style.display = 'none'; }, 1000);
+    noBtn.style.display = 'none';
+
+    // Sequence with smooth gaps
+    setTimeout(() => { crossfade('audio-blessing', 'audio-goodness', 128, 500); showSection('gif-1', 'msg-1', 0); }, 2000); 
+    setTimeout(() => { hideSection('gif-1', 'msg-1'); setTimeout(() => { showSection('gif-2', 'msg-2', 500); document.getElementById('bottom-tag').style.opacity = '1'; }, 1500); }, 28000);
+
+    setTimeout(() => {
+        hideSection('gif-2', 'msg-2'); state = 'FADE';
+        crossfade('audio-goodness', 'audio-canon', 105, 2000);
+        document.getElementById('bottom-tag').style.opacity = '0';
+        document.getElementById('signature').style.opacity = '0';
+        
+        // Final Transition Arc
+        setTimeout(() => {
+            const ct = document.getElementById('collision-text');
+            ct.style.display = 'block'; setTimeout(() => ct.style.opacity = '1', 100);
+            
+            setTimeout(() => { 
+                ct.style.opacity = '0'; 
+                setTimeout(() => {
+                    showSection('gif-hug', null, 500);
+                    setTimeout(() => {
+                        document.getElementById('gif-hug').style.opacity = '0';
+                        setTimeout(() => {
+                            document.getElementById('gif-hug').style.display = 'none';
+                            const fb = document.getElementById('final-blessing');
+                            fb.style.display = 'block'; 
+                            setTimeout(() => fb.style.opacity = '1', 100);
+                        }, 2500); // Wait for hug GIF fade to finish
+                    }, 8000); // Length of hug GIF display
+                }, 2000); 
+            }, 6000); // Length of "Collision" text display
+        }, 3000); // Gap after "Goodness" ends
+    }, 45000);
+};
+
+function addTrail(e) {
+    const x = e.clientX || (e.touches ? e.touches[0].clientX : 0);
+    const y = e.clientY || (e.touches ? e.touches[0].clientY : 0);
+    if(x && y) trail.push({ x: x, y: y, life: 1 });
+}
+window.addEventListener('mousemove', addTrail);
+window.addEventListener('touchstart', addTrail);
+window.addEventListener('touchmove', addTrail);
+
+function showSection(gifId, msgId, delay) {
+    setTimeout(() => {
+        if(gifId) { const g = document.getElementById(gifId); g.style.display = 'block'; setTimeout(() => g.style.opacity = '1', 50); }
+        if(msgId) { const m = document.getElementById(msgId); m.style.display = 'block'; setTimeout(() => m.style.opacity = '1', 50); }
+    }, delay);
+}
+function hideSection(gifId, msgId) {
+    if(gifId) document.getElementById(gifId).style.opacity = '0';
+    if(msgId) document.getElementById(msgId).style.opacity = '0';
+    setTimeout(() => { if(gifId) document.getElementById(gifId).style.display = 'none'; if(msgId) document.getElementById(msgId).style.display = 'none'; }, 1500);
+}
+</script>
+</body>
+</html>
